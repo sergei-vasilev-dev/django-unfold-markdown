@@ -179,12 +179,14 @@ html = mistune.html(article.content)
 
 | | Requirement |
 | --- | --- |
-| Python | 3.10 – 3.14 |
-| Django | 4.2 or newer |
+| Python | 3.11 – 3.15 |
+| Django | 5.2 or newer |
 | django-unfold | 0.70 or newer (0.99+ on Python 3.12+) |
 
-django-unfold dropped Python 3.11 and older in 0.99, so this package asks for a
-newer floor only on interpreters that can actually install it. Bundled EasyMDE: **2.21.0**.
+django-unfold itself dropped Python 3.11 in 0.92 and 3.12 in 0.111, so on those
+interpreters pip installs the last Unfold release that still supports them. The
+newest Unfold needs Python 3.13+. The last release for Python 3.10 and
+Django 4.2 / 5.1 is 0.2.1; if you are staying on an older Django, pin both. Bundled EasyMDE: **2.21.0**.
 
 ## Local development
 
@@ -228,7 +230,7 @@ uv run ruff check . && uv run ruff format --check .
 The suite runs against the installed Django/Unfold. To check an older floor:
 
 ```bash
-uv run --python 3.10 --isolated --with pytest --with pytest-django pytest
+uv run --python 3.11 --isolated --with pytest --with pytest-django pytest
 ```
 
 ## License
