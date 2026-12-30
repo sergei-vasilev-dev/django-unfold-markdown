@@ -21,6 +21,9 @@ Compatibility release: the widget itself is unchanged.
 
 - CI now also tests the exact minimum versions the package declares
   (Django 5.2.0 with django-unfold 0.70.0).
+- The `textarea[id^="markdown-"]` fallback for overridden pre-0.2 templates stays
+  in this release; 0.2.0 had announced its removal for 0.3. It is still
+  deprecated, so add `data-markdown-editor` to your template.
 
 ### Fixed
 
