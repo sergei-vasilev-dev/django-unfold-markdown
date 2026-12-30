@@ -1,33 +1,33 @@
 [project]
 name = "django-unfold-markdown"
-version = "0.2.1"
+version = "0.3.0"
 description = "Markdown editor widget for Django Unfold admin"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE.md"]
 authors = [{ name = "Sergei Vasilev" }]
-requires-python = ">=3.10,<4.0"
+requires-python = ">=3.11,<4.0"
 keywords = ["django", "unfold", "markdown", "admin", "easymde", "widget"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Operating System :: OS Independent",
     "Environment :: Web Environment",
     "Intended Audience :: Developers",
     "Framework :: Django",
-    "Framework :: Django :: 4.2",
-    "Framework :: Django :: 5.1",
     "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
 ]
 dependencies = [
-    "django>=4.2",
-    # django-unfold dropped Python < 3.12 in 0.99. Keep older interpreters
-    # installable instead of making the resolver fail outright on them.
+    "django>=5.2",
+    # django-unfold dropped Python 3.11 in 0.92 and 3.12 in 0.111. The split floor
+    # keeps 3.11 installable; the resolver picks the newest Unfold each one can run.
     "django-unfold>=0.70.0; python_version < '3.12'",
     "django-unfold>=0.99.0; python_version >= '3.12'",
 ]
@@ -39,10 +39,10 @@ Issues = "https://github.com/sergei-vasilev-dev/django-unfold-markdown/issues"
 
 [dependency-groups]
 dev = [
-    "pytest>=9.1",
+    "pytest>=9.2",
     "pytest-django>=4.14",
     "pytest-cov>=7.1",
-    "ruff>=0.16.5",
+    "ruff>=0.17.8",
 ]
 
 [build-system]
@@ -71,7 +71,7 @@ addopts = "-ra --strict-markers"
 [tool.ruff]
 fix = true
 line-length = 88
-target-version = "py310"
+target-version = "py311"
 extend-exclude = ["src/unfold_markdown/static"]
 
 [tool.ruff.lint]

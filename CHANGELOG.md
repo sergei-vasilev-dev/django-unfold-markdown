@@ -3,6 +3,30 @@
 All notable changes to this project are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-30
+
+Compatibility release: the widget itself is unchanged.
+
+### Added
+
+- Python 3.15, Django 6.0 and Django 6.1 are declared as supported and tested
+  in CI. Verified with django-unfold 0.113.
+
+### Removed
+
+- Python 3.10, Django 4.2 and Django 5.1, all past their upstream end of life.
+  0.2.1 is the last release that supports them.
+
+### Changed
+
+- CI now also tests the exact minimum versions the package declares
+  (Django 5.2.0 with django-unfold 0.70.0).
+
+### Fixed
+
+- The README named the wrong django-unfold release for its Python drops: 3.11
+  went in 0.92 and 3.12 in 0.111, not 0.99.
+
 ## [0.2.1] - 2026-08-31
 
 ### Fixed
