@@ -1,0 +1,34 @@
+name: Weekly latest dependencies
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/weekly.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Newest Django and Unfold
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.15"
+
+      # Without --upgrade uv installs the versions pinned in uv.lock, so this job
+      # would never see a new release.
+      - name: Resolve newest versions
+        run: |
+          uv lock --upgrade
+          uv export --no-hashes --no-emit-project --all-groups | grep -E "^(django|django-unfold)=="
+
+      - name: Run tests
+        run: uv run --isolated --all-groups pytest -v
